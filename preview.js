@@ -256,36 +256,6 @@ const lang=(document.documentElement.lang||'en').slice(0,2);
 
 // Pass the draft in a fragment so addresses stay out of request logs.
 ;(()=>{
- const panel=document.querySelector('form.hero-panel')
- if(panel){
-  const {pickup,destination}=panel.elements
-  pickup.addEventListener('keydown',event=>{
-   if(event.key==='Enter'&&!event.isComposing){
-    event.preventDefault()
-    destination.focus()
-   }
-  })
-  panel.addEventListener('submit',event=>{
-   event.preventDefault()
-   const next=new URL(panel.action)
-   const draft=new URLSearchParams()
-   for(const input of [pickup,destination]){
-    if(input.value.trim())draft.set(input.name,input.value.trim())
-   }
-   if(draft.size)next.hash='journey?'+draft
-   for(const [key,value] of new URLSearchParams(location.search)){
-    if(/^(gclid|gbraid|wbraid|utm_(source|medium|campaign|id|content|term))$/.test(key)&&value.length<=256)next.searchParams.set(key,value)
-   }
-   location.assign(next.href)
-  })
-  panel.addEventListener('focusout',event=>{
-   const field=event.target.closest('.journey-field')
-   if(!field||field.contains(event.relatedTarget))return
-   const list=field.querySelector('.ims-address-options')
-   if(list)list.hidden=true
-   field.querySelector('input').setAttribute('aria-expanded','false')
-  })
- }
  const form=document.querySelector('#ims-quick-lead')
  if(form&&location.hash.startsWith('#journey?')){
   const draft=new URLSearchParams(location.hash.slice(9))
