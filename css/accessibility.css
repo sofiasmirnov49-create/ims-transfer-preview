@@ -479,3 +479,20 @@
  .ims-body .guest-quotes .review-card:before{font-size:48px;height:24px}
  .ims-body .tour-photo{max-height:300px}
 }
+
+/* Editable journey on the home page */
+.hero-panel .journey-field{flex:1;min-width:0;position:relative}
+.hero-panel .journey-line label{cursor:text}
+.hero-panel .journey-field input{display:block;width:100%;min-width:0;border:0;border-bottom:1px solid #ffffff47;border-radius:0;background:transparent;padding:2px 0 6px;font:inherit;font-size:1.05rem;font-weight:500;color:white;caret-color:#e4c487;text-overflow:ellipsis;transition:border-color .2s}
+.hero-panel .journey-field input::placeholder{color:#fff;opacity:1}
+.hero-panel .journey-field input:focus::placeholder{opacity:.55}
+.hero-panel .journey-field input:is(:focus,:hover){border-color:#e0c17f}
+.ims-source-content .hero-panel .journey-field:focus-within small{color:#e0c17f}
+.hero-panel .journey-field .ims-address-options{position:absolute!important;top:100%!important;max-height:min(230px,36vh)}
+.ims-source-content .hero-panel .ims-address-options a{color:#373652;margin:0;padding:6px}
+.ims-source-content .hero-panel .journey-stem{height:30px}
+.hero-panel .journey-plan{display:block;margin:10px 0 -7px;padding:8px 0;min-height:44px;background:transparent;border:0;color:#d4b674;cursor:pointer;text-align:left;font:inherit;font-size:.9rem;font-weight:700;transition:color .2s,transform .2s}
+.hero-panel .journey-plan:is(:hover,:focus-visible){color:#ffe1a3}
+@media (prefers-reduced-motion:no-preference){.journey-plan:hover{transform:translateX(4px)}}
+@media(max-width:480px){.hero-panel .journey-field input{font-size:16px}.ims-source-content .hero-panel .journey-line{gap:12px}}
+.ims-body .hero-panel .journey-field input:focus-visible{outline:2px solid #d4b674;outline-offset:3px;box-shadow:none;border-bottom-color:transparent}
