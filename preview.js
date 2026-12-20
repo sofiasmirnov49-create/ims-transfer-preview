@@ -244,3 +244,12 @@ const lang=(document.documentElement.lang||'en').slice(0,2);
 })()
 
 })();
+
+// Fetch only this archive
+;(()=>{
+  if(!document.querySelector('.ims-blog-pagination'))return
+  const lang=document.documentElement.lang
+  const script=document.createElement('script')
+  script.src=new URL('js/blog-'+lang+'.js',document.currentScript.src)
+  document.head.appendChild(script)
+})()
