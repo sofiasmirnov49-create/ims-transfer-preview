@@ -427,3 +427,55 @@
 .ims-body .tour-card:focus-within{outline:2px solid #79602e;outline-offset:2px}
 .ims-body .ims-route-card a{width:fit-content}
 .ims-body .ims-request-form button:disabled{cursor:default}
+
+/* Destination photography, original branded fleet images and Google review excerpts */
+.ims-body .tour-card .tour-photo{
+  margin:calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 22px;
+  overflow:hidden;aspect-ratio:1.75;background:#f1f0ec
+}
+.ims-body .tour-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ims-body .tour-photo+h3::before{display:none}
+.ims-body .tour-credits{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#53566f;margin-top:12px}
+.ims-body .tour-credits a{color:inherit;text-underline-offset:3px;text-decoration:underline}
+.ims-body .tour-credits+.button{margin-top:24px}
+.ims-body .tour-credits+p{font-size:.94rem;color:#53566f;margin-top:20px}
+.ims-body .ims-source-content .tour-credits+p+h2{margin-top:36px}
+.ims-body .ims-source-content .car-showcase,.ims-body .guest-quotes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px
+}
+.ims-body .car-choice{
+  display:flex;flex-direction:column;align-items:flex-start;border:1px solid #e3e1d9;
+  padding:12px 20px 24px;min-width:0;background:#fff
+}
+.ims-body .car-choice img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;margin:0 auto 15px}
+.ims-body .car-choice strong{margin-top:7px;line-height:1.35;font-size:1.02rem}
+.ims-body .car-choice .eyebrow{line-height:1.45}
+.ims-body .ims-source-content .fleet-section+.guest-section{background:#f1f0ec;padding-top:var(--section-space)}
+.ims-body .guest-heading,.ims-body .google-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ims-body .guest-heading{justify-content:space-between}
+.ims-body .ims-source-content .guest-heading h2{margin:0}
+.ims-body .google-score{font-size:18px;font-weight:600;line-height:1.25;color:#191c40}
+.ims-body .google-score time{font-weight:400;font-size:13px;color:#53566f}
+.ims-body .score-stars{position:relative;letter-spacing:2px;color:#d4d3d0;white-space:nowrap;font-size:21px}
+.ims-body .score-stars:after{content:"★★★★★";width:var(--score);overflow:hidden;position:absolute;inset:0 auto 0 0;color:#9b7d3e}
+.ims-body .guest-quotes .review-card{display:flex;flex-direction:column;line-height:1.62;font-size:1rem}
+.ims-body .guest-quotes .review-card:before{content:"“";height:32px;font:64px/.9 Georgia,serif;color:#b29758;margin-bottom:10px}
+.ims-body .guest-quotes .review-card footer{margin-top:auto;padding-top:24px}
+.ims-body .guest-quotes .review-card footer a{text-decoration:none;color:#191c40}
+.ims-body .guest-quotes .review-source{margin-top:8px;font-size:.84rem;color:#79602e;line-height:1.6}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .ims-body .tour-photo img,.ims-body .car-choice img,.ims-body .car-choice{transition:transform .46s var(--ims-ease),box-shadow .3s ease,border-color .3s ease}
+ .ims-body .tour-card:hover .tour-photo img{transform:scale(1.045)}
+ .ims-body .car-choice:is(:hover,:focus-visible){transform:translateY(-4px);border-color:#b29758;box-shadow:0 12px 28px #191c4015}
+ .ims-body .car-choice:hover img{transform:scale(1.035)}
+ .ims-body .google-score:hover>span:first-child{text-decoration:underline;text-underline-offset:5px}
+}
+@media(max-width:900px){
+ .ims-body .ims-source-content .car-showcase,.ims-body .guest-quotes{grid-template-columns:1fr;margin-top:22px;gap:14px}
+ .ims-body .car-choice img{max-width:440px;margin-bottom:10px}
+ .ims-body .google-score{gap:7px;font-size:16px}
+ .ims-body .score-stars{font-size:18px;letter-spacing:1px}
+ .ims-body .guest-quotes .review-card footer{padding-top:16px}
+ .ims-body .guest-quotes .review-card:before{font-size:48px;height:24px}
+ .ims-body .tour-photo{max-height:300px}
+}

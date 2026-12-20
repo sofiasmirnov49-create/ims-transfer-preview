@@ -139,7 +139,7 @@ const lang=(document.documentElement.lang||'en').slice(0,2);
 (() => {
   if (!window.IntersectionObserver || !Element.prototype.animate) return
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const cards = '.tour-card,.route-card,.vehicle-card,.about-card,.service-item,.faq-item,.review-card,.ims-route-card,.mini-grid>div,.ims-panemune-prices>div>div,.related-links>a'
+  const cards = '.car-choice,.tour-card,.route-card,.vehicle-card,.about-card,.service-item,.faq-item,.review-card,.ims-route-card,.mini-grid>div,.ims-panemune-prices>div>div,.related-links>a'
   const targets = document.querySelectorAll([
     cards, '.hero-bottom>span', '.section-heading>*', '.split>div:first-child',
     '.split>.prose>p', '.check-list>li', '.contact-lines>*',
